@@ -4,6 +4,7 @@ import com.portfolio.jwtauth.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 @RestController @RequestMapping("/api/auth") @RequiredArgsConstructor
 public class AuthController {
@@ -18,4 +19,8 @@ public class AuthController {
     }
     @GetMapping("/hello")
     public ResponseEntity<String> hello() { return ResponseEntity.ok("Hello, secured world!"); }
+
+    @GetMapping("/admin")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<String> admin() { return ResponseEntity.ok("Hello, admin!"); }
 }
